@@ -1,0 +1,350 @@
+/* ==========================================================================
+   Базові налаштування та змінні (кольорова палітра)
+   ========================================================================== */
+:root {
+    --primary-color: #1e3a5f;      /* Глибокий академічний синій */
+    --primary-hover: #142842;
+    --accent-color: #2b6cb0;       /* Акцентний синій для посилань/кнопок */
+    --bg-color: #f4f6f9;           /* Світлий нейтральний фон */
+    --surface-color: #ffffff;      /* Білий фон карток */
+    --text-main: #2d3748;          /* Основний текст */
+    --text-muted: #4a5568;         /* Додатковий текст */
+    --border-color: #e2e8f0;       /* Колір меж */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   Шапка сайту (Header) та Навігація
+   ========================================================================== */
+.site-header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: var(--shadow-md);
+}
+
+.header-top {
+    padding: 28px 0 20px;
+    text-align: center;
+}
+
+.site-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    line-height: 1.3;
+}
+
+.main-nav {
+    background-color: rgba(0, 0, 0, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 14px 24px;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link--active {
+    color: #ffffff;
+    border-bottom-color: #63b3ed;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   Основний контент
+   ========================================================================== */
+.main-content {
+    flex: 1;
+    padding: 36px 0;
+}
+
+.section-header {
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* Картки (розділ "Про нас") */
+.card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+.card-text {
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.contact-list {
+    list-style: none;
+}
+
+.contact-item {
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.text-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Акордеон (розділ "Цифрові технології")
+   ========================================================================== */
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.accordion-item {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.accordion-trigger {
+    width: 100%;
+    background-color: var(--surface-color);
+    border: none;
+    padding: 18px 24px;
+    text-align: left;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.accordion-trigger:hover {
+    background-color: #f8fafc;
+}
+
+.accordion-item--open .accordion-trigger {
+    background-color: #edf2f7;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.accordion-icon {
+    font-size: 1.25rem;
+    font-weight: 400;
+    transition: transform 0.25s ease;
+    color: var(--accent-color);
+}
+
+.accordion-item--open .accordion-icon {
+    transform: rotate(45deg);
+}
+
+.accordion-panel {
+    display: none;
+    padding: 24px;
+}
+
+.accordion-item--open .accordion-panel {
+    display: block;
+}
+
+.course-block-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 16px 0 8px;
+}
+
+.course-block-title:first-child {
+    margin-top: 0;
+}
+
+.tech-list {
+    list-style: disc;
+    padding-left: 20px;
+    margin-top: 8px;
+}
+
+.tech-item {
+    margin-bottom: 6px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   Список навчальних програм (розділ "Методика")
+   ========================================================================== */
+.methodology-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.methodology-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.methodology-info {
+    flex: 1;
+    min-width: 260px;
+}
+
+.methodology-title {
+    font-size: 1.125rem;
+    color: var(--primary-color);
+    margin-bottom: 6px;
+}
+
+.methodology-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Підвал (Footer)
+   ========================================================================== */
+.site-footer {
+    background-color: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+    padding: 20px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Адаптивність
+   ========================================================================== */
+@media (max-width: 768px) {
+    .site-title {
+        font-size: 1.4rem;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    .nav-link {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .methodology-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
